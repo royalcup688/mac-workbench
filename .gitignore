@@ -1,0 +1,15 @@
+# 本机运行时自动生成、只属于这台电脑的文件，不上传
+设置.json
+设置_*.json
+日志/
+运行记录.json
+现在快照.json
+Claude用量.json
+体检登记.json
+.体检登记.lock
+模块记录.json
+流程进度.json
+__pycache__/
+.工作台测试-*/
+.claude/
+.DS_Store
