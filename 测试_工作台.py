@@ -3970,7 +3970,7 @@ class WindowAppTests(unittest.TestCase):
         source, binary = SOURCE/"工作台应用.swift", SOURCE/"工作台应用"
         if source.is_file():                                                                  # 改了源程序要重新编译
             self.assertTrue(binary.is_file())
-            self.assertGreaterEqual(binary.stat().st_mtime, source.stat().st_mtime, "工作台应用.swift 改过还没重新编译")
+            self.assertGreaterEqual(binary.stat().st_mtime + 2, source.stat().st_mtime, "工作台应用.swift 改过还没重新编译")   # 留 2 秒：git 下载时两个文件先后写出
             text = source.read_text("utf-8")
             self.assertIn('"--启动"', text)
             self.assertIn("applicationShouldTerminateAfterLastWindowClosed", text)
